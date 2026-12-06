@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b090a">
+    <title>FIXMERAH - WhatsApp Assistant</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <header class="header">
+        <div class="brand">
+            <div class="logo">F</div>
+            <div>
+                <h2>FIXMERAH</h2>
+                <p>WHATSAPP ASSISTANT</p>
+            </div>
+        </div>
+        <div class="online"><span></span> ONLINE</div>
+    </header>
+
+    <section class="hero">
+        <span class="eyebrow">ACCOUNT SUPPORT CENTER</span>
+        <h1>WhatsApp<br><span>Assistance.</span></h1>
+        <p>
+            Platform pemeriksaan format nomor dan
+            panduan dukungan akun WhatsApp.
+        </p>
+    </section>
+
+    <section class="stats">
+        <div class="stat">
+            <small>TOTAL PEMERIKSAAN</small>
+            <h2 id="totalChecks">0</h2>
+        </div>
+        <div class="stat">
+            <small>SYSTEM STATUS</small>
+            <h2 class="green">ACTIVE</h2>
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="section-title">
+            <div>
+                <small>01 / NEW SESSION</small>
+                <h3>Pemeriksaan Nomor</h3>
+            </div>
+            <span class="section-number">01</span>
+        </div>
+
+        <label for="phone">Nomor WhatsApp</label>
+
+        <div class="phone-input">
+            <span>+62</span>
+            <input
+                id="phone"
+                type="tel"
+                inputmode="numeric"
+                placeholder="81234567890"
+                maxlength="13"
+                autocomplete="off"
+            >
+        </div>
+
+        <label>Durasi pemeriksaan</label>
+
+        <div class="durations">
+            <button class="duration active" data-time="30">
+                <strong>30 DETIK</strong>
+                <small>Standard check</small>
+            </button>
+
+            <button class="duration" data-time="60">
+                <strong>60 DETIK</strong>
+                <small>Extended check</small>
+            </button>
+        </div>
+
+        <button id="startButton" class="primary">
+            MULAI PEMERIKSAAN <span>→</span>
+        </button>
+
+        <p class="notice">
+            Pemeriksaan hanya memvalidasi format nomor dan
+            menjalankan proses lokal. Tidak mengakses server
+            internal WhatsApp.
+        </p>
+    </section>
+
+    <section class="card hidden" id="processCard">
+        <div class="section-title">
+            <div>
+                <small>02 / LIVE SESSION</small>
+                <h3>Process Monitor</h3>
+            </div>
+            <span class="live">LIVE</span>
+        </div>
+
+        <div class="progress-info">
+            <span id="processStatus">Memulai...</span>
+            <strong id="percent">0%</strong>
+        </div>
+
+        <div class="progress-track">
+            <div id="progressBar"></div>
+        </div>
+
+        <div class="timer" id="timer">00:30</div>
+        <p class="timer-label">TIME REMAINING</p>
+
+        <div class="details">
+            <div>
+                <small>SESSION ID</small>
+                <strong id="sessionId">-</strong>
+            </div>
+            <div>
+                <small>NUMBER</small>
+                <strong id="sessionNumber">-</strong>
+            </div>
+        </div>
+
+        <div class="result hidden" id="result">
+            <div class="result-icon">✓</div>
+            <h3>Pemeriksaan Selesai</h3>
+            <p id="resultMessage"></p>
+
+            <a
+                href="https://www.whatsapp.com/contact/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="support"
+            >
+                WHATSAPP OFFICIAL SUPPORT ↗
+            </a>
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="section-title">
+            <div>
+                <small>03 / DATABASE</small>
+                <h3>Riwayat Pemeriksaan</h3>
+            </div>
+        </div>
+
+        <div id="history">
+            <p class="empty">Memuat riwayat...</p>
+        </div>
+    </section>
+
+    <footer>
+        FIXMERAH v2.0<br>
+        WHATSAPP ACCOUNT ASSISTANT
+    </footer>
+
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
